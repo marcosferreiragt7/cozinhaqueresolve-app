@@ -1,0 +1,19 @@
+{
+ "iso": "2026-12-13",
+ "id": "pq-frances",
+ "nome": "Pão francês caseiro",
+ "intro": "Casca fininha e crocante e miolo aerado. O vapor no forno é o segredo de padaria que dá para fazer em casa.",
+ "foto": "https://images.unsplash.com/photo-1691862469586-9c7c183b27b7?w=900&q=70&auto=format&fit=crop",
+ "tempo": 200,
+ "rende": "8 pães",
+ "nivel": "Médio",
+ "tags": [
+  "Forno",
+  "Café da manhã",
+  "Fermentação"
+ ],
+ "paga": true,
+ "col": "Pães que Resolvem",
+ "foto_og": "https://images.unsplash.com/photo-1691862469586-9c7c183b27b7?w=1200&h=630&q=75&fit=crop&fm=jpg",
+ "link": "https://app.cozinhaqueresolve.com/dia/2026-12-13"
+}
