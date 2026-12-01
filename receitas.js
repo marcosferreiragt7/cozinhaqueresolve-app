@@ -18,14 +18,14 @@ window.VITRINE = {
   paes: {
     titulo: "300 Receitas sem açúcar, sem glúten e sem lactose",
     curto: "300 Receitas",
-    sub: "Pães, doces, cafés da manhã e salgados para o ano inteiro",
+    sub: "Pães, doces, café da manhã e salgados para o ano inteiro",
     preco: "R$ 29,90", garantia: "15 dias de garantia",
     img: "img/vitrine-paes.webp",
     url: "https://paes.cozinhaqueresolve.com/",
     categorias: [
       { n: "Pães artesanais e focaccias", q: 100, img: "img/v/cat-paes.webp" },
       { n: "Sobremesas, bolos e tortas", q: 80, img: "img/v/cat-doces.webp" },
-      { n: "Cafés da manhã e lanches", q: 70, img: "img/v/cat-cafes.webp" },
+      { n: "Café da manhã e lanches", q: 70, img: "img/v/cat-cafes.webp" },
       { n: "Pizzas, salgados e petiscos", q: 50, img: "img/v/cat-salgados.webp" }
     ],
     bonus: [ { n: "8 guias bônus", d: "Bônus", img: "img/v/bonus-guias.webp" } ],

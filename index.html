@@ -477,6 +477,15 @@ if(/cozinhaqueresolve\.com$/.test(location.hostname)){fbq('init','17279981949355
 <script src="paes-app.js"></script>
 <script src="bolos-jogo.js"></script>
 <script src="panetones-jogo.js"></script>
+<script src="almocos.js"></script>
+<script src="almocos-guias.js"></script>
+<script src="almocos-complementos.js"></script>
+<script src="almocos-complementos-guias.js"></script>
+<script src="almocos-app.js"></script>
+<script src="almocosfitness/funil-config.js"></script>
+<script src="almocos-config.js"></script>
+<script src="almocos-jogo.js"></script>
+
 <script>
 (function(){
 "use strict";
@@ -686,7 +695,8 @@ function PRODUTOS(){
     L.push({id:k,nome:k==="paes"?"300 Receitas de Pães":"70 Saladas no Pote",sub:v.sub,capa:"/img/capas/capa-"+k+".webp",preco:v.preco,total:k==="paes"?"300 receitas":"70 saladas",
       own:false,ext:1,buy:k,
       cats:v.categorias.map(c=>({n:c.n,q:c.q,img:c.img})),bonus:v.bonus.map(b=>b.n),extra:v.itens.slice(0,2).join(" · "),parceiro:1})});
-  const ORD=["pro","bolos","potes","pao","panetones","ceia","paes","saladas"];
+  if(window.CQR_NOVAS_PRODUTOS){const novas=CQR_NOVAS_PRODUTOS();for(let i=L.length-1;i>=0;i--)if(novas.some(n=>n.id===L[i].id))L.splice(i,1);L.push(...novas)}
+  const ORD=["almocos","sobremesas","airfit","cafes","lanches","pro","bolos","potes","pao","panetones","ceia","paes","saladas"];
   return L.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id));
 }
 function prodHref(p,lugar){return p.abs?p.abs:p.ceia?ceiaUrl(lugar):p.buy?buyUrl(p.buy,lugar):p.href+lugar}
@@ -745,6 +755,7 @@ function colecoesPage(){
   if(temAcesso("presentes5"))lib.push({h:"#/c/presentes",img:thumb({foto:col("presentes").capa}),t:"Kit Presente Resolvido",s:R.filter(r=>r.col==="presentes"&&!bloqueada(r)).length+" receitas"});
 
   const M=compras();["paes","saladas"].forEach(k=>{const m=M[k]||{};if(m.link||m.pdf)lib.push({h:m.link||"",pdf:m.pdf&&!m.link?k:"",img:"/img/capas/capa-"+k+".webp",t:k==="paes"?"300 Receitas de Pães":"70 Saladas no Pote",s:"PDF do produtor parceiro",ext:1})});
+  if(window.CQR_NOVAS_BIBLIOTECA){const novas=CQR_NOVAS_BIBLIOTECA();for(let i=lib.length-1;i>=0;i--)if(novas.some(n=>n.h===lib[i].h))lib.splice(i,1);lib.unshift(...novas)}
   const row=x=>x.pdf?`<button class="crow" data-pdf="${x.pdf}"><img src="${x.img}" alt=""><div><b>${esc(x.t)}</b><small>${esc(x.s)}</small></div><span>›</span></button>`:`<a class="crow" href="${x.h}"${x.ext?' target="_blank" rel="noopener"':""}${x.free?` data-free="${x.free}"`:""}>${x.ic?`<span class="upi">${x.ic}</span>`:`<img src="${x.img}" alt="" loading="lazy">`}<div><b>${esc(x.t)}</b><small>${esc(x.s)}</small></div><span>›</span></a>`;
   return `<div class="sec" style="margin-top:6px"><h2>Coleções</h2></div>
   ${(()=>{const nF=free.length;
@@ -755,9 +766,9 @@ function colecoesPage(){
   ${acessoBox()}`;
 }
 function home(){
-  const aba="gratis", FG=["Todos","Rápido","Pães","Saladas","Bolos"].concat(NATAL_ON()?["Panetones","Ceia"]:[]);
-  const _G=[R.filter(r=>r.col==="pao"&&ehGratis(r)),R.filter(r=>r.col==="potes"&&ehGratis(r)),R.filter(r=>r.col==="bolos"&&ehGratis(r)),NATAL_ON()?R.filter(r=>r.col==="panetones"&&ehGratis(r)):[],NATAL_ON()?R.filter(r=>r.col==="ceia"&&ehGratis(r)):[]],todas=[];for(let i=0;i<20;i++)_G.forEach(g=>{if(g[i])todas.push(g[i])});const filtro=FG.includes(store.get("filtro:gratis","Todos"))?store.get("filtro:gratis","Todos"):"Todos";
-  const lista=todas.filter(r=>filtro==="Pães"?/^(paes|pao)$/.test(r.col):filtro==="Saladas"?/saladas|potes/.test(r.col):filtro==="Bolos"?r.col==="bolos":filtro==="Panetones"?r.col==="panetones":filtro==="Ceia"?r.col==="ceia":matchFiltro(r,filtro));
+  const aba="gratis", FG=["Todos","Rápido","Pães","Saladas","Bolos"].concat(colVisivel(col("almocos"))?["Almoços"]:[]).concat(NATAL_ON()?["Panetones","Ceia"]:[]);
+  const _G=[R.filter(r=>r.col==="almocos"&&ehGratis(r)),R.filter(r=>r.col==="pao"&&ehGratis(r)),R.filter(r=>r.col==="potes"&&ehGratis(r)),R.filter(r=>r.col==="bolos"&&ehGratis(r)),NATAL_ON()?R.filter(r=>r.col==="panetones"&&ehGratis(r)):[],NATAL_ON()?R.filter(r=>r.col==="ceia"&&ehGratis(r)):[]],todas=[];for(let i=0;i<20;i++)_G.forEach(g=>{if(g[i])todas.push(g[i])});const filtro=FG.includes(store.get("filtro:gratis","Todos"))?store.get("filtro:gratis","Todos"):"Todos";
+  const lista=todas.filter(r=>filtro==="Almoços"?r.col==="almocos":filtro==="Pães"?/^(paes|pao)$/.test(r.col):filtro==="Saladas"?/saladas|potes/.test(r.col):filtro==="Bolos"?r.col==="bolos":filtro==="Panetones"?r.col==="panetones":filtro==="Ceia"?r.col==="ceia":matchFiltro(r,filtro));
   const nF=feitas().filter(id=>todas.some(x=>x.id===id)).length, tot=todas.length;
   const rd=receitaDoDia();
   return `
@@ -792,6 +803,7 @@ function recipe(id){
   const c=col(r.col), isFav=favs().includes(r.id), fez=feitas().includes(r.id);
   const chk=store.get("chk:"+r.id,{i:[],p:[]});
   const cores=["#F6D365","#FDA085","#C8F53C","#9BE7C4","#B8E0FF"];
+  if(bloqueada(r)&&window.CQR_COLECOES_NOVAS&&CQR_COLECOES_NOVAS[r.col])return CQR_NOVAS_LOCK(r.col,r.nome);
   if(bloqueada(r)&&r.premio&&window.TELA_TRAVA){track("ViewContent",{content_name:r.nome,content_category:c.nome,bloqueada:true});return TELA_TRAVA(r)}
   if(bloqueada(r)){track("ViewContent",{content_name:r.nome,content_category:c.nome,bloqueada:true});
     const ehCeia=r.premium==="ceia";
@@ -951,8 +963,9 @@ function bloqueada(r){if(ehRD(r)||(GRATIS.includes(r.id)&&!r.premio))return fals
 const FREE=["paes","saladas"];
 /* 3 receitas grátis de cada coleção própria: amostra que leva para o Essencial/Premium */
 const GRATIS=["pq-frig-iogurte","pq-integral-mel","pq-sg-frigideira","sp-classica-mista","sp-frango-mostarda","sp-sf-atum","bf-banana-aveia","bf-frig-chocolate","bf-liq-cenoura-laranja","pn-tradicional","pn-chocotone-gotas","pn-minis","farofa-natalina","rabanada-airfryer","salpicao"];
+Object.values(window.CQR_COLECOES_NOVAS||{}).forEach(p=>GRATIS.push(...p.gratis));
 const ehGratis=r=>!!r&&(FREE.includes(r.col)||(GRATIS.includes(r.id)&&colVisivel(col(r.col))));
-const CAT_G={paes:"🥖 Pão",pao:"🍞 Pão",saladas:"🥗 Salada",potes:"🥗 Salada",bolos:"🍰 Bolo",panetones:"🎄 Panetone",ceia:"🍗 Ceia"};
+const CAT_G={almocos:"🍲 Almoço",paes:"🥖 Pão",pao:"🍞 Pão",saladas:"🥗 Salada",potes:"🥗 Salada",bolos:"🍰 Bolo",panetones:"🎄 Panetone",ceia:"🍗 Ceia"};
 /* Natal: até 31/12/2026 as receitas grátis oferecem Panetones e Ceia; a partir de 01/01/2027 eles ficam só no fim da Vitrine */
 const NATAL_ON=()=>Date.now()<new Date("2027-01-01T00:00:00-03:00").getTime();
 function natalPromo(r,lugar){if(!NATAL_ON())return "";const o=[];
@@ -965,6 +978,7 @@ function natalPromo(r,lugar){if(!NATAL_ON())return "";const o=[];
   if(r.col!=="ceia"&&!temAcesso("ceia")&&ceiaAtiva())o.push(ceiaPromo(lugar,true));
   return o.length?`<div class="sec"><h2>Para o Natal</h2><span>Coleções de fim de ano</span></div>`+o.join(`<div style="height:14px"></div>`):""}
 function colPromo(c,lugar){try{
+  if(window.CQR_COLECOES_NOVAS&&CQR_COLECOES_NOVAS[c])return CQR_NOVAS_PROMO(c,lugar);
   if(c==="pao"&&window.PAES_PROMO)return temAcesso("pao")?PAES_UPGRADE(lugar):PAES_PROMO(lugar);
   if(c==="potes"&&window.POTES_PROMO)return temAcesso("potes")?POTES_UPGRADE(lugar):POTES_PROMO(lugar);
   if(c==="bolos")return temAcesso("bolos")?bolosUpgrade(lugar):bolosPromo(lugar);
@@ -998,7 +1012,7 @@ function ceiaPromo(lugar,compacto,naColecao){
     <ul><li>30 receitas com passo a passo, no seu celular</li><li>3 receitas liberadas grátis para você provar</li><li>Guia de substituições incluso</li></ul>${btn}</div></section>`;
 }
 const PREM=()=>temAcesso("panetones_premium");
-const PROOK=()=>temAcesso("pro")||PREM()||temAcesso("bolos_premium")||temAcesso("potes_premium")||temAcesso("pao_premium");
+const PROOK=()=>temAcesso("pro")||PREM()||temAcesso("bolos_premium")||temAcesso("potes_premium")||temAcesso("pao_premium")||!!(window.CQR_NOVAS_PRO&&CQR_NOVAS_PRO(temAcesso));
 const BPREM=()=>temAcesso("bolos_premium");
 const PRO_CFG={preco:"R$ 9,90",checkout:"https://pay.cakto.com.br/35ys8ts"};
 function pnUrl(u,lugar,camp){try{const x=new URL(u);x.searchParams.set("utm_source","app");x.searchParams.set("utm_medium","app_"+(origem||"direto"));x.searchParams.set("utm_campaign",camp||(u.indexOf(PRO_CFG.checkout)===0?"central_pro":"panetones"));x.searchParams.set("utm_content",lugar);x.searchParams.set("sck","app_"+lugar);return x.toString()}catch(e){return u}}
@@ -1123,6 +1137,7 @@ function guia(id){
   const g=window.GUIAS.find(x=>x.id===id);if(!g)return `<div class="empty"><p>Guia não encontrado.</p></div>`;
   const ok=guiaOk(g);
   const back=`<a href="#/c/${g.col||(g.produto==="festival"&&!temAcesso("festival")?"presentes":g.produto)}" class="btn" style="margin-top:6px">‹ Voltar</a>`;
+  if(!ok&&window.CQR_COLECOES_NOVAS&&CQR_COLECOES_NOVAS[g.col])return CQR_NOVAS_LOCK(g.col,g.nome);
   if(!ok)return back+`<div class="empty"><div>🔒</div><p><b>${esc(g.nome)}</b> faz parte ${({panetones_premium:"do Panetones que Resolvem Premium",panetones:"do Panetones que Resolvem",bolos:"dos Bolos Fitness que Resolvem",bolos_premium:"dos Bolos Fitness que Resolvem Premium",potes:"das Saladas no Pote que Resolvem",potes_premium:"das Saladas no Pote que Resolvem Premium"})[g.produto]||"da Ceia Resolvida"}.</p></div>${(g.col||g.produto)==="panetones"?(temAcesso("panetones")?panetonesUpgrade("guia_"+id):panetonesPromo("guia_"+id)):g.col==="bolos"?(temAcesso("bolos")?bolosUpgrade("guia_"+id):bolosPromo("guia_"+id)):g.col==="potes"?(temAcesso("potes")?POTES_UPGRADE("guia_"+id):POTES_PROMO("guia_"+id)):ceiaPromo("guia_"+id,true)}`;
   let body="";
   if(g.cardapio)body=`<div class="box">${g.cardapio.map(x=>{const r=rec(x.id);return r?`<a class="meal" href="#/r/${r.id}"><img src="${thumb(r)}" alt=""><div><small>${esc(x.tipo)}</small><b>${esc(r.nome)}</b></div></a>`:""}).join("")}</div>
@@ -1201,7 +1216,7 @@ function proLocked(lugar){track("ViewContent",{content_name:"Central PRO",bloque
   ${!temAcesso("panetones")?`<p class="vnote" style="text-align:center">Também vem incluída no <a href="#/vitrine">Panetones que Resolvem Premium</a>.</p>`:""}</section>`;
 }
 function upgradesHTML(){
-  const it=[];const comprou=temAcesso("panetones")||temAcesso("ceia")||Object.values(compras()).some(m=>m&&(m.link||m.pdf));
+  const it=window.CQR_NOVAS_UPGRADES?CQR_NOVAS_UPGRADES():[];const comprou=temAcesso("panetones")||temAcesso("ceia")||Object.values(compras()).some(m=>m&&(m.link||m.pdf));
   if(temAcesso("panetones")&&!PREM())it.push({ic:"⭐",t:"Panetones Premium",s:temAcesso("pro")?"+ 70 receitas · + 7 bônus":"+ 70 receitas · + 7 bônus · Central PRO",p:"+ R$ 10",h:pnUrl(window.PANETONES.checkout.upgrade,"vitrine_upgrades"),prod:"panetones_upgrade",ext:1});
   if(!PROOK()&&comprou&&!temAcesso("panetones"))it.push({ic:"🧰",t:"Central PRO",s:"Custos e preço, ajuste de receitas, agenda e lotes",p:PRO_CFG.preco,h:"#/pro",prod:"central_pro"});
   if(!it.length)return "";
@@ -1335,7 +1350,7 @@ function bind(h){
     $("#toList").onclick=()=>{const n=addToList([r]);toast(n?`${n} itens na lista`:"Já está na lista")};
     $("#fez").onclick=e=>{let f=feitas();const on=!f.includes(r.id);f=on?[...f,r.id]:f.filter(x=>x!==r.id);store.set("feitas",f);e.currentTarget.classList.toggle("on",on);e.currentTarget.textContent=on?"✓ Você já fez essa receita":"✓ Fiz essa receita!";if(!on&&window.JOGO_XP){JOGO_XP("desfeita",r);toast("Desmarcado. O XP dessa receita foi devolvido.")}
     if(on){toast(`Boa! Mais uma feita 🎉`);track("ReceitaFeita",{receita:r.id},true);if(window.JOGO_XP)JOGO_XP("feita",r);
-      if(ceiaAtiva()&&!temAcesso("ceia")&&store.get("ofertaPosFeita",0)<Date.now()){store.set("ofertaPosFeita",Date.now()+864e5);setTimeout(()=>{$("#sheetT").textContent="Mandou bem! 🎉";$("#sheetB").innerHTML=`<p style="margin:0 0 12px">Se gostou dessa, imagina a ceia inteira no mesmo estilo: panetone, chocotone, pavê, farofa, assado e sobremesas, tudo sem açúcar adicionado, sem glúten e sem lactose.</p>${ceiaPromo("pos_fiz",true)}`;$("#sheetOk").textContent="Agora não";$("#sheet").classList.add("show");track("OfertaPosFeita",{},true)},900)}}};
+      if(!(window.CQR_COLECOES_NOVAS&&CQR_COLECOES_NOVAS[r.col])&&ceiaAtiva()&&!temAcesso("ceia")&&store.get("ofertaPosFeita",0)<Date.now()){store.set("ofertaPosFeita",Date.now()+864e5);setTimeout(()=>{$("#sheetT").textContent="Mandou bem! 🎉";$("#sheetB").innerHTML=`<p style="margin:0 0 12px">Se gostou dessa, imagina a ceia inteira no mesmo estilo: panetone, chocotone, pavê, farofa, assado e sobremesas, tudo sem açúcar adicionado, sem glúten e sem lactose.</p>${ceiaPromo("pos_fiz",true)}`;$("#sheetOk").textContent="Agora não";$("#sheet").classList.add("show");track("OfertaPosFeita",{},true)},900)}}};
     const w=$("#wake");if(w){let lock=null;w.onclick=async()=>{try{if(lock){await lock.release();lock=null;w.classList.remove("on");return}lock=await navigator.wakeLock.request("screen");w.classList.add("on");toast("A tela vai ficar acesa");lock.addEventListener("release",()=>{lock=null;w.classList.remove("on")})}catch(e){toast("Não foi possível manter a tela acesa")}}}
   }
   const q=$("#q");if(q){q.oninput=()=>{const res=buscar(q.value),box=$("#results"),body=$("#homeBody");if(!res){box.hidden=true;body.hidden=false;return}body.hidden=true;box.hidden=false;box.innerHTML=`<div class="sec"><h2>Resultados</h2><span>${res.length}</span></div><div class="list">${res.map(cardHTML).join("")||'<p class="result-empty">Nada encontrado. Tente “airfryer”, “frango” ou “tapioca”.</p>'}</div>`}}
