@@ -1,0 +1,8 @@
+{
+  "buildCommand": "node build.cjs",
+  "outputDirectory": "dist",
+  "framework": null,
+  "rewrites": [
+    { "source": "/:porta(ig|fb|st|dm|ad)", "destination": "/index.html" }
+  ]
+}

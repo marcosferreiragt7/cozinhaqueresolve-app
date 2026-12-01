@@ -1,0 +1,5 @@
+almocosfitness/dist/
+.vercel/
+.env
+.env.*
+!.env.example
