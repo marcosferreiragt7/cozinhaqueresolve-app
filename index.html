@@ -533,7 +533,7 @@ function toggleFav(id){let f=favs();f=f.includes(id)?f.filter(x=>x!==id):[...f,i
 
 const feitas=()=>store.get("feitas",[]);
 function fmtMin(m){return m>=60?`${Math.floor(m/60)}h${m%60?String(m%60).padStart(2,"0"):""}`:`${m} min`}
-const thumb=r=>!r.foto?"":/images\.unsplash\.com/.test(r.foto)?r.foto.replace(/w=\d+/,"w=360"):r.foto.replace(".webp","-t.webp");
+const thumb=r=>!r.foto?"":/images\.unsplash\.com/.test(r.foto)?r.foto.replace(/w=\d+/,"w=360"):/\/img\/v\//.test(r.foto)?r.foto:r.foto.replace(".webp","-t.webp");
 
 function cardHTML(r){
   const ok=feitas().includes(r.id);
