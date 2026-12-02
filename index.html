@@ -481,6 +481,7 @@ if(/cozinhaqueresolve\.com$/.test(location.hostname)){fbq('init','17279981949355
 <script src="almocos-guias.js"></script>
 <script src="almocos-complementos.js"></script>
 <script src="almocos-complementos-guias.js"></script>
+<script src="almocos-fotos.js"></script>
 <script src="almocos-app.js"></script>
 <script src="almocosfitness/funil-config.js"></script>
 <script src="almocos-config.js"></script>
@@ -739,7 +740,8 @@ function vitrinePage(){
 }
 function colecoesPage(){
   const FG_C=[["Bolos","bolos","bolos","Bolos Fitness"],["Saladas","potes","potes","Saladas no Pote"],["Pães","pao","pao","Pães que Resolvem"]].concat(NATAL_ON()?[["Panetones","panetones","panetones","Panetones"],["Ceia","ceia","ceia","Ceia Resolvida"]]:[]);
-  const free=FG_C.filter(x=>colVisivel(col(x[2]))||x[1]==="ceia"&&ceiaAtiva()).map(x=>{const n=R.filter(r=>GRATIS.includes(r.id)&&colVisivel(col(r.col))&&(x[1]==="potes"?/saladas|potes/.test(r.col):x[1]==="pao"?/^(paes|pao)$/.test(r.col):r.col===x[1])).length;const c=col(x[2]);return {h:x[0],img:x[1]==="ceia"?ceiaImg("img/ceia/capa-ceia-t.webp"):thumb({foto:c&&c.capa}),t:x[3],s:n+" receitas grátis"}});
+  Object.values(window.CQR_COLECOES_NOVAS||{}).forEach(p=>{if(colVisivel(col(p.id))&&p.gratis.length===3)FG_C.push(["CQR:"+p.id,p.id,p.id,p.nome])});
+  const free=FG_C.filter(x=>colVisivel(col(x[2]))||x[1]==="ceia"&&ceiaAtiva()).map(x=>{const n=R.filter(r=>GRATIS.includes(r.id)&&colVisivel(col(r.col))&&(x[1]==="potes"?/saladas|potes/.test(r.col):x[1]==="pao"?/^(paes|pao)$/.test(r.col):r.col===x[1])).length;const c=col(x[2]);return {h:x[0].startsWith("CQR:")?"#/c/"+x[1]:x[0],img:x[1]==="ceia"?ceiaImg("img/ceia/capa-ceia-t.webp"):thumb({foto:c&&c.capa}),t:x[3],s:n+" receitas grátis"}});
   const ceiaG=R.filter(r=>r.col==="ceia"&&!bloqueada(r)).length;
   const lib=[];
   if(PROOK())lib.push({h:"#/pro",ic:"🧰",t:"Central PRO",s:"Custos, ajuste de receitas, agenda e lotes"});

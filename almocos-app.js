@@ -5,15 +5,16 @@
   function define(id, data) {
     P[id] = Object.assign({id:id, essencial:id, premium:id+'_premium', pagina:'https://almocofitness.vercel.app/', checkout:{}, gratis:[], publicado:false}, data);
   }
-  define('almocos', {nome:'Almoços Fitness que Resolvem',emoji:'🍲',cor:'#963F26',capa:'/almocosfitness/assets/capa-almocos.png',
+  define('almocos', {nome:'Almoços Fitness que Resolvem',emoji:'🍲',cor:'#963F26',capa:W.CQR_CAPAS_COLECOES.almocos,
     gratis:['af-frango-xadrez-de-panela','af-carne-moida-com-abobrinha-e-feijao','af-omelete-de-brocolis-com-ricota'],
     checkout:W.ALMOCOS.checkout});
   Object.keys(W.ALMOCOS_COMPLEMENTOS_DATA || {}).forEach(function (id) {
     var d=W.ALMOCOS_COMPLEMENTOS_DATA[id], existing=W.COLECOES.find(function(c){return c.id===id;});
-    define(id,{nome:d.nome,emoji:d.emoji,capa:'/almocosfitness/assets/capa-'+id+'.png',cor:({sobremesas:'#933D60',cafes:'#A26426',lanches:'#BC542C',airfit:'#3C6871'})[id],
+    define(id,{nome:d.nome,emoji:d.emoji,capa:d.foto,gratis:({sobremesas:['cqs-001','cqs-011','cqs-021'],cafes:['cqc-001','cqc-021','cqc-041'],lanches:['cql-001','cql-011','cql-021'],airfit:['af-maca-recheada','af-banana-mel','af-cookie-gigante']})[id],cor:({sobremesas:'#933D60',cafes:'#A26426',lanches:'#BC542C',airfit:'#3C6871'})[id],
       pagina:'https://app.cozinhaqueresolve.com/#/c/'+id,precoBump:d.precoBump});
-    if (!existing) W.COLECOES.push({id:id,nome:d.nome,emoji:d.emoji,capa:'/almocosfitness/assets/capa-'+id+'.png',cor:P[id].cor,produto:id,rascunho:true,
+    if (!existing) W.COLECOES.push({id:id,nome:d.nome,emoji:d.emoji,capa:P[id].capa,cor:P[id].cor,produto:id,rascunho:true,
       desc:'50 receitas no Essencial ou 150 no Premium, com bônus e desafio semanal dentro do app.',foot:'Receitas da Cozinha que Resolve. Tempos de preparo estimados; confira ingredientes e rótulos para suas restrições.'});
+    if(existing&&W.CQR_CAPAS_COLECOES[id])existing.capa=P[id].capa;
     // As 20 fichas airfit antigas permanecem exatamente com os mesmos IDs e direitos.
     var ids=new Set(W.RECEITAS.map(function(r){return r.id;}));
     d.receitas.forEach(function(r,i){if(!ids.has(r.id)) W.RECEITAS.push(Object.assign({},r,{premium:i<50?id:id+'_premium'}));});
