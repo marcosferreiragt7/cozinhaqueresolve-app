@@ -1,0 +1,19 @@
+{
+ "iso": "2026-12-20",
+ "id": "pq-aveia-sg",
+ "nome": "Pão de aveia sem glúten de liquidificador",
+ "intro": "Feito com aveia certificada sem glúten, batido no liquidificador. Macio e com cara de pão de padaria.",
+ "foto": "https://images.unsplash.com/photo-1772864463642-42c789ab5dbd?w=900&q=70&auto=format&fit=crop",
+ "tempo": 60,
+ "rende": "1 pão de forma pequeno (10 fatias)",
+ "nivel": "Fácil",
+ "tags": [
+  "Liquidificador",
+  "Forno",
+  "Sem glúten"
+ ],
+ "paga": true,
+ "col": "Pães que Resolvem",
+ "foto_og": "https://images.unsplash.com/photo-1772864463642-42c789ab5dbd?w=1200&h=630&q=75&fit=crop&fm=jpg",
+ "link": "https://app.cozinhaqueresolve.com/dia/2026-12-20"
+}
