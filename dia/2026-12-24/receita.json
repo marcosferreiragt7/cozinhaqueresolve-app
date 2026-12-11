@@ -1,0 +1,18 @@
+{
+ "iso": "2026-12-24",
+ "id": "sp-nicoise",
+ "nome": "Niçoise de pote",
+ "intro": "A salada francesa com atum, ovo, vagem e batata. Refeição completa.",
+ "foto": "https://images.unsplash.com/photo-1604497181015-76590d828b75?w=900&q=70&auto=format&fit=crop",
+ "tempo": 37,
+ "rende": "1 pote de 750 ml (1 refeição)",
+ "nivel": "Fácil",
+ "tags": [
+  "Proteína",
+  "Dura 3 dias"
+ ],
+ "paga": true,
+ "col": "Saladas no Pote que Resolvem",
+ "foto_og": "https://images.unsplash.com/photo-1604497181015-76590d828b75?w=1200&h=630&q=75&fit=crop&fm=jpg",
+ "link": "https://app.cozinhaqueresolve.com/dia/2026-12-24"
+}
