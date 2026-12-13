@@ -1,0 +1,18 @@
+{
+ "iso": "2026-12-26",
+ "id": "pao-forma",
+ "nome": "Pão de forma sem glúten",
+ "intro": "Fatia sem esfarelar e serve para o sanduíche da semana inteira.",
+ "foto": "img/r/pao-forma.webp",
+ "tempo": 110,
+ "rende": "1 forma de pão (cerca de 16 fatias)",
+ "nivel": "Médio",
+ "tags": [
+  "Forno",
+  "Congela bem"
+ ],
+ "paga": false,
+ "col": "Pães",
+ "foto_og": "https://app.cozinhaqueresolve.com/img/r/pao-forma.webp",
+ "link": "https://app.cozinhaqueresolve.com/dia/2026-12-26"
+}
