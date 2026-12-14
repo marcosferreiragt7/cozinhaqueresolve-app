@@ -1,0 +1,19 @@
+{
+ "iso": "2026-12-27",
+ "id": "pq-panela",
+ "nome": "Pão de panela sem sova",
+ "intro": "A massa fica na geladeira de um dia para o outro e assa dentro de uma panela tampada: casca de padaria artesanal sem esforço.",
+ "foto": "https://images.unsplash.com/photo-1613396874083-2d5fbe59ae79?w=900&q=70&auto=format&fit=crop",
+ "tempo": 840,
+ "rende": "1 pão redondo (10 fatias)",
+ "nivel": "Fácil",
+ "tags": [
+  "Forno",
+  "Sem sova",
+  "Fermentação longa"
+ ],
+ "paga": true,
+ "col": "Pães que Resolvem",
+ "foto_og": "https://images.unsplash.com/photo-1613396874083-2d5fbe59ae79?w=1200&h=630&q=75&fit=crop&fm=jpg",
+ "link": "https://app.cozinhaqueresolve.com/dia/2026-12-27"
+}
