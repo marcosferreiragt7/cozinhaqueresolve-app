@@ -1,0 +1,19 @@
+{
+ "iso": "2027-01-02",
+ "id": "pn-trufado-branco",
+ "nome": "Panetone trufado de chocolate branco",
+ "intro": "Massa clássica com gotas de chocolate branco, recheio de ganache branca e fios de chocolate branco por cima.",
+ "foto": "https://images.unsplash.com/photo-1708410186121-7c978590c082?w=900&q=70&auto=format&fit=crop",
+ "tempo": 560,
+ "rende": "2 panetones recheados de 500 g + 1 mini",
+ "nivel": "Avançado",
+ "tags": [
+  "Forno",
+  "Recheado",
+  "Chocolate branco"
+ ],
+ "paga": true,
+ "col": "Panetones que Resolvem",
+ "foto_og": "https://images.unsplash.com/photo-1708410186121-7c978590c082?w=1200&h=630&q=75&fit=crop&fm=jpg",
+ "link": "https://app.cozinhaqueresolve.com/dia/2027-01-02"
+}
