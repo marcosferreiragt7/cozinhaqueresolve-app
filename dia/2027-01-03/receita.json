@@ -1,0 +1,19 @@
+{
+ "iso": "2027-01-03",
+ "id": "pq-rustico-geladeira",
+ "nome": "Pão rústico de fermentação na geladeira",
+ "intro": "Pouco fermento e muito tempo: a massa descansa na geladeira e ganha sabor de pão artesanal, sem fermento natural.",
+ "foto": "https://images.unsplash.com/photo-1590301157172-7ba48dd1c2b2?w=900&q=70&auto=format&fit=crop",
+ "tempo": 1080,
+ "rende": "1 pão redondo (10 fatias)",
+ "nivel": "Médio",
+ "tags": [
+  "Forno",
+  "Fermentação longa",
+  "Sem sova"
+ ],
+ "paga": true,
+ "col": "Pães que Resolvem",
+ "foto_og": "https://images.unsplash.com/photo-1590301157172-7ba48dd1c2b2?w=1200&h=630&q=75&fit=crop&fm=jpg",
+ "link": "https://app.cozinhaqueresolve.com/dia/2027-01-03"
+}
