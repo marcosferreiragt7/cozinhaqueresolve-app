@@ -1,0 +1,18 @@
+{
+ "iso": "2027-01-05",
+ "id": "bf-sa-morango",
+ "nome": "Bolo de baunilha com morangos sem açúcar",
+ "intro": "Massa de baunilha com morangos picados, adoçada com xilitol ou eritritol.",
+ "foto": "https://images.unsplash.com/photo-1622621746668-59fb299bc4d7?w=900&q=70&auto=format&fit=crop",
+ "tempo": 50,
+ "rende": "1 bolo de 20 cm (10 fatias)",
+ "nivel": "Fácil",
+ "tags": [
+  "Forno",
+  "Sem açúcar"
+ ],
+ "paga": true,
+ "col": "Bolos Fitness que Resolvem",
+ "foto_og": "https://images.unsplash.com/photo-1622621746668-59fb299bc4d7?w=1200&h=630&q=75&fit=crop&fm=jpg",
+ "link": "https://app.cozinhaqueresolve.com/dia/2027-01-05"
+}
