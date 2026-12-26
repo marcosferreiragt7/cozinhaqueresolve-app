@@ -1,0 +1,19 @@
+{
+ "iso": "2027-01-08",
+ "id": "bf-liq-coco-tapioca",
+ "nome": "Bolo de tapioca com coco",
+ "intro": "Tapioca granulada hidratada no leite de coco: textura de cuscuz doce, sem farinha.",
+ "foto": "https://images.unsplash.com/photo-1676515231566-eb804ac487c1?w=900&q=70&auto=format&fit=crop",
+ "tempo": 70,
+ "rende": "1 forma de 20 x 20 cm (12 pedaços)",
+ "nivel": "Fácil",
+ "tags": [
+  "Forno",
+  "Sem glúten",
+  "Sem lactose"
+ ],
+ "paga": true,
+ "col": "Bolos Fitness que Resolvem",
+ "foto_og": "https://images.unsplash.com/photo-1676515231566-eb804ac487c1?w=1200&h=630&q=75&fit=crop&fm=jpg",
+ "link": "https://app.cozinhaqueresolve.com/dia/2027-01-08"
+}
