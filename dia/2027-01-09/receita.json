@@ -1,0 +1,19 @@
+{
+ "iso": "2027-01-09",
+ "id": "pn-crocante",
+ "nome": "Panetone com cobertura crocante de chocolate e castanhas",
+ "intro": "Chocotone com uma casquinha de chocolate cheia de amêndoas e castanhas-de-caju torradas. Faz barulho na mordida.",
+ "foto": "https://images.unsplash.com/photo-1611497406092-4bc22c54b322?w=900&q=70&auto=format&fit=crop",
+ "tempo": 500,
+ "rende": "2 panetones de 500 g + 1 mini",
+ "nivel": "Médio",
+ "tags": [
+  "Forno",
+  "Chocolate",
+  "Castanhas"
+ ],
+ "paga": true,
+ "col": "Panetones que Resolvem",
+ "foto_og": "https://images.unsplash.com/photo-1611497406092-4bc22c54b322?w=1200&h=630&q=75&fit=crop&fm=jpg",
+ "link": "https://app.cozinhaqueresolve.com/dia/2027-01-09"
+}
