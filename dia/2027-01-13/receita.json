@@ -1,0 +1,19 @@
+{
+ "iso": "2027-01-13",
+ "id": "pq-mandioca",
+ "nome": "Pão de mandioca",
+ "intro": "Mandioca cozida e polvilho: casquinha crocante e miolo elástico, sem glúten e sem leite.",
+ "foto": "https://images.unsplash.com/photo-1507638940746-7b17d6b55b8f?w=900&q=70&auto=format&fit=crop",
+ "tempo": 60,
+ "rende": "15 pãezinhos",
+ "nivel": "Fácil",
+ "tags": [
+  "Forno",
+  "Sem glúten",
+  "Sem lactose"
+ ],
+ "paga": true,
+ "col": "Pães que Resolvem",
+ "foto_og": "https://images.unsplash.com/photo-1507638940746-7b17d6b55b8f?w=1200&h=630&q=75&fit=crop&fm=jpg",
+ "link": "https://app.cozinhaqueresolve.com/dia/2027-01-13"
+}
