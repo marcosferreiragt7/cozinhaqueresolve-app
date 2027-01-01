@@ -1,0 +1,18 @@
+{
+ "iso": "2027-01-14",
+ "id": "sp-frango-mexicano",
+ "nome": "Frango à mexicana",
+ "intro": "Feijão-preto, milho, pimentão e frango com páprica e cominho. Bem temperada.",
+ "foto": "https://images.unsplash.com/photo-1543339308-43e59d6b73a6?w=900&q=70&auto=format&fit=crop",
+ "tempo": 22,
+ "rende": "1 pote de 750 ml (1 refeição)",
+ "nivel": "Fácil",
+ "tags": [
+  "Proteína",
+  "Dura 3 dias"
+ ],
+ "paga": true,
+ "col": "Saladas no Pote que Resolvem",
+ "foto_og": "https://images.unsplash.com/photo-1543339308-43e59d6b73a6?w=1200&h=630&q=75&fit=crop&fm=jpg",
+ "link": "https://app.cozinhaqueresolve.com/dia/2027-01-14"
+}
